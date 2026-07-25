@@ -307,34 +307,20 @@ SIMPLE_JWT = {
 # REDIS E CACHE
 # =============================================================================
 
-REDIS_CACHE_URL = env(
-    "REDIS_CACHE_URL",
-    default="redis://redis:6379/2",
-)
+REDIS_URL = env("REDIS_URL", "redis://redis:6379/0")
 
 CACHES = {
     "default": {
-        "BACKEND": "django.core.cache.backends.redis.RedisCache",
-        "LOCATION": REDIS_CACHE_URL,
-        "KEY_PREFIX": "auth_api",
-        "TIMEOUT": 300,
+        "BACKEND": "django_redis.cache.RedisCache",
+        "LOCATION": REDIS_URL,
+        "OPTIONS": {
+            "CLIENT_CLASS": "django_redis.client.DefaultClient",
+        },
     }
 }
 
-
-# =============================================================================
-# CELERY
-# =============================================================================
-
-CELERY_BROKER_URL = env(
-    "CELERY_BROKER_URL",
-    default="redis://redis:6379/0",
-)
-
-CELERY_RESULT_BACKEND = env(
-    "CELERY_RESULT_BACKEND",
-    default="django-db",
-)
+CELERY_BROKER_URL = REDIS_URL
+CELERY_RESULT_BACKEND = REDIS_URL
 
 CELERY_CACHE_BACKEND = "default"
 
