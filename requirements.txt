@@ -1,0 +1,33 @@
+# Framework
+Django>=5.2,<5.3
+djangorestframework
+django-filter
+
+# JWT
+djangorestframework-simplejwt
+
+# PostgreSQL
+psycopg[binary]
+
+# Redis e tarefas assíncronas
+celery[redis]
+django-celery-beat
+django-celery-results
+
+# Upload e processamento de imagens
+Pillow
+
+# Variáveis de ambiente
+django-environ
+
+# CORS
+django-cors-headers
+
+# Documentação da API
+drf-spectacular
+
+# Servidor de produção
+gunicorn
+
+# Utilidades
+whitenoise
