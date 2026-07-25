@@ -307,20 +307,29 @@ SIMPLE_JWT = {
 # REDIS E CACHE
 # =============================================================================
 
-REDIS_URL = env("REDIS_URL", "redis://redis:6379/0")
+REDIS_CACHE_URL = env(
+    "REDIS_CACHE_URL",
+    default="redis://redis:6379/2",
+)
 
 CACHES = {
     "default": {
-        "BACKEND": "django_redis.cache.RedisCache",
-        "LOCATION": REDIS_URL,
-        "OPTIONS": {
-            "CLIENT_CLASS": "django_redis.client.DefaultClient",
-        },
-    }
+        "BACKEND": "django.core.cache.backends.redis.RedisCache",
+        "LOCATION": REDIS_CACHE_URL,
+        "KEY_PREFIX": "authentication_api",
+        "TIMEOUT": 300,
+    },
 }
 
-CELERY_BROKER_URL = REDIS_URL
-CELERY_RESULT_BACKEND = REDIS_URL
+CELERY_BROKER_URL = env(
+    "CELERY_BROKER_URL",
+    default="redis://redis:6379/0",
+)
+
+CELERY_RESULT_BACKEND = env(
+    "CELERY_RESULT_BACKEND",
+    default="django-db",
+)
 
 CELERY_CACHE_BACKEND = "default"
 
@@ -347,6 +356,8 @@ CELERY_RESULT_EXPIRES = 60 * 60 * 24
 CELERY_BROKER_CONNECTION_RETRY_ON_STARTUP = True
 
 CELERY_RESULT_EXTENDED = True
+
+CELERY_TASK_IGNORE_RESULT = False
 
 CELERY_BEAT_SCHEDULER = (
     "django_celery_beat.schedulers:DatabaseScheduler"

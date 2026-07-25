@@ -1,6 +1,9 @@
 from celery import shared_task
 from django.conf import settings
 from django.core.mail import send_mail
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 @shared_task(
@@ -35,3 +38,13 @@ def send_password_reset_email(
         ],
         fail_silently=False,
     )
+
+def test_celery_task(self, first_number: int, second_number: int) -> int:
+    result = first_number + second_number
+
+    logger.info(
+        "Tarefa Celery executada. Resultado: %s",
+        result,
+    )
+
+    return result
